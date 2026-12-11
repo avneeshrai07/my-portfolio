@@ -7,6 +7,9 @@ const withPWA = withPWAInit({
   skipWaiting: true,
   disable: process.env.NODE_ENV === 'development',
   sw: 'sw.js',
+  // Don't make every visitor download the songs and full-size photos up front;
+  // they load when needed.
+  publicExcludes: ['!noprecache/**/*', '!music/**/*', '!images/**/*'],
 });
 
 const nextConfig: NextConfig = {
@@ -16,6 +19,8 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ['image/avif', 'image/webp'],
+    // 75 is Next's default; 95 is used for the portrait photo.
+    qualities: [75, 95],
     remotePatterns: [
       {
         protocol: 'https',
@@ -24,6 +29,10 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'd2frnqcpu20t1j.cloudfront.net',
+      },
+      {
+        protocol: 'https',
+        hostname: 'my-portfolio-static-content.ofc-avneesh.workers.dev',
       },
       {
         protocol: 'https',

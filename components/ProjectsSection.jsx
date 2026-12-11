@@ -1,6 +1,6 @@
 'use client';
 
-import ProjectShowcase from '@/components/projects/HomePageProject/ProjectShowcase';
+import ProjectClothesline from '@/components/projects/HomePageProject/ProjectClothesline';
 import SectionHeader from '@/components/shared/SectionHeader';
 
 const ProjectsSection = () => {
@@ -15,9 +15,9 @@ const ProjectsSection = () => {
         <SectionHeader title="Recent" accent="Builds" />
       </div>
 
-      {/* Flagship preview + compact grid — hover (or focus) any tile to bring it up top */}
+      {/* Projects as photos clipped to two strings of lights — click one for its case study */}
       <div className="section-container">
-        <ProjectShowcase />
+        <ProjectClothesline />
       </div>
 
     </section>

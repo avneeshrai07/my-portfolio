@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, RefObject } from "react";
 import type { FluidSolver } from "./fluid/FluidSolver";
-import { cdn } from "@/lib/cdn";
 
 interface Props {
   sectionRef: RefObject<HTMLDivElement | null>;
@@ -112,9 +111,9 @@ export default function LiquidReveal({ sectionRef }: Props) {
 
       try {
         solver = new Solver(canvas, {
-          // Same-origin proxy (see app/api/hero-reveal-image) so the WebGL
-          // texture upload isn't blocked by the CDN's missing CORS headers.
-          imageUrl: "/api/hero-reveal-image",
+          // Served by the site itself: a WebGL texture has to be same-origin,
+          // and the CDN doesn't send CORS headers.
+          imageUrl: "/images/hero-batman.webp",
           splatRadius: SPLAT_RADIUS,
         });
       } catch (err) {
@@ -154,7 +153,7 @@ export default function LiquidReveal({ sectionRef }: Props) {
       <div
         className="absolute inset-0"
         style={{
-          backgroundImage: `url(${cdn("/my_professional.png")})`,
+          backgroundImage: "url(/images/hero-professional.webp)",
           backgroundSize: "cover",
           backgroundPosition: "center",
           zIndex: 0,

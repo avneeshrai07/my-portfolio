@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import SectionHeader from "@/components/shared/SectionHeader";
-import { cdn } from "@/lib/cdn";
 import { fluidPx } from "@/lib/fluid";
 
 /* ─── Pull these from your constants file ─────────────────────────────────
@@ -89,12 +88,13 @@ export default function AboutMe() {
 
               <div className="relative w-full" style={{ aspectRatio: "3/4" }}>
                 <Image
-                  src={cdn("/avneesh.jpg")}
+                  src="/images/avneesh.jpg"
                   alt="Avneesh Rai, Backend Engineer and AI/ML Developer based in New Delhi"
                   fill
                   className="object-cover"
                   style={{ filter: "sepia(0.18) contrast(1.05)" }}
                   sizes="(max-width: 768px) 62vw, 0px"
+                  quality={95}
                 />
               </div>
 
@@ -126,12 +126,13 @@ export default function AboutMe() {
 
               <div className="relative w-full" style={{ aspectRatio: "3/4" }}>
                 <Image
-                  src={cdn("/avneesh.jpg")}
+                  src="/images/avneesh.jpg"
                   alt="Avneesh Rai, Backend Engineer and AI/ML Developer based in New Delhi"
                   fill
                   className="object-cover"
                   style={{ filter: "sepia(0.18) contrast(1.05)" }}
                   sizes="(max-width: 768px) 0px, 33vw"
+                  quality={95}
                 />
               </div>
 

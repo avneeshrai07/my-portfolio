@@ -447,6 +447,157 @@ html {
 .bio-para strong { font-weight: 600; color: var(--suit-brown, #513720); letter-spacing: -0.01em; }
 .bio-para em     { font-style: normal; font-weight: 400; color: var(--proj-terra, #C4694A); }
 
+/* ── Projects: photos clipped to two strings of lights ── */
+.cl-hang {
+  transform-origin: 50% -18px;
+  animation: cl-sway 5s ease-in-out infinite;
+}
+.cl-hang:hover,
+.cl-hang:focus-within {
+  position: relative;
+  z-index: 2;
+  animation-play-state: paused;
+}
+@keyframes cl-sway {
+  0%, 100% { transform: rotate(var(--tilt)); }
+  50%      { transform: rotate(calc(var(--tilt) * -0.5)); }
+}
+.cl-photo {
+  position: relative;
+  display: block;
+  /* The deep top edge holds the clip and, below it, a project's tag. */
+  padding: 42px 8px 10px;
+  background: #FAF5EC;
+  border: 1px solid var(--proj-border-2, #D4B896);
+  border-radius: 3px;
+  box-shadow: 0 14px 24px -14px rgba(81,55,32,0.45);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.cl-photo:hover,
+.cl-photo:focus-visible {
+  transform: scale(1.06);
+  border-color: var(--proj-terra, #C4694A);
+  box-shadow: 0 22px 34px -16px rgba(196,105,74,0.55);
+}
+/* Thinner frame on phones and tablets, where the photos are small. */
+@media (max-width: 1023px) {
+  .cl-photo { padding: 36px 5px 8px; }
+}
+/* A project's tag, shaped like a swing tag: pointed at one end, with a punched hole. */
+.project-tag {
+  position: relative;
+  isolation: isolate;
+  padding-right: 1.75em;
+  color: #1F4A18;
+  filter: drop-shadow(0 1px 1px rgba(81,55,32,0.35));
+}
+.project-tag::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 4px 0 0 4px;
+  background: #D8EDCD;
+  clip-path: polygon(0 0, calc(100% - 1em) 0, 100% 50%, calc(100% - 1em) 100%, 0 100%);
+}
+/* A punched hole with a metal eyelet round it. */
+.project-tag-hole {
+  position: absolute;
+  top: 50%;
+  right: 0.6em;
+  width: 0.7em;
+  height: 0.7em;
+  margin-top: -0.35em;
+  border-radius: 50%;
+  background: #4A3524;
+  box-shadow: 0 0 0 1px #C9A46F;
+}
+.project-tag-store { color: #123F6B; }
+.project-tag-store::before { background: #D7E8FA; }
+
+/* On a project card the tag hangs by its hole, on a thread tied through the card. */
+.cl-tag {
+  position: absolute;
+  top: 17px;
+  right: 4px;
+  /* Swings from the hole, so the hole stays on the thread. */
+  transform-origin: calc(100% - 0.95em) 50%;
+  rotate: -4deg;
+  animation: cl-tag-swing 3.2s ease-in-out infinite;
+}
+@keyframes cl-tag-swing {
+  0%, 100% { rotate: -2deg; }
+  50%      { rotate: -6deg; }
+}
+/* The thread, sized and placed so that it ends in the tag's hole. */
+.cl-thread {
+  position: absolute;
+  top: -3.4px;
+  right: 1.5px;
+  width: 17.6px;
+  height: 28.8px;
+  overflow: visible;
+  pointer-events: none;
+}
+.cl-thread-front { z-index: 2; }
+@media (min-width: 1024px) {
+  .cl-tag { top: 19px; right: 6px; }
+  .cl-thread { top: -6px; right: 3px; width: 22px; height: 36px; }
+}
+@media (max-width: 767px) {
+  .cl-tag .project-tag-extra { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cl-tag { animation: none; }
+}
+.cl-clip {
+  position: absolute;
+  z-index: 1;
+  top: -24px;
+  left: 50%;
+  width: 11px;
+  height: 34px;
+  margin-left: -5.5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #D2A877, #A9784A);
+  box-shadow: 0 1px 3px rgba(81,55,32,0.35);
+}
+.cl-clip::after {
+  content: '';
+  position: absolute;
+  top: 13px;
+  left: -2px;
+  right: -2px;
+  height: 3px;
+  border-radius: 2px;
+  background: #8A8178;
+}
+.cl-bulb {
+  position: absolute;
+  width: 8px;
+  height: 11px;
+  margin: 1px 0 0 -4px;
+  border-radius: 45% 45% 50% 50%;
+  background: #FFE9AE;
+  box-shadow: 0 0 8px 3px rgba(255,178,56,0.85), 0 0 22px 9px rgba(255,178,56,0.45);
+  animation: cl-blink 1.6s ease-in-out infinite;
+}
+/* On for half the cycle, off for the other half. Neighbouring bulbs are offset in the component. */
+@keyframes cl-blink {
+  0%, 42%, 100% {
+    background: #FFE9AE;
+    box-shadow: 0 0 8px 3px rgba(255,178,56,0.85), 0 0 22px 9px rgba(255,178,56,0.45);
+  }
+  50%, 92% {
+    background: #B99B72;
+    box-shadow: 0 0 0 0 rgba(255,178,56,0), 0 0 0 0 rgba(255,178,56,0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cl-hang { animation: none; transform: rotate(var(--tilt)); }
+  .cl-bulb { animation: none; }
+}
+
 /* ── My Journey timeline ── */
 @keyframes tj-ripple {
   0%   { transform: scale(1);   opacity: 0.7; }

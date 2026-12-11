@@ -7,6 +7,7 @@ import { ArrowUpRight, Github, Target, Lightbulb } from "lucide-react";
 import StackIcon from "tech-stack-icons";
 import { techStack } from "@/types/techStack";
 import type { Project } from "@/types/projects";
+import ProjectBadge from "@/components/projects/ProjectBadge";
 
 const TECH_BY_NAME = Object.fromEntries(techStack.map((t) => [t.name.toLowerCase(), t]));
 const TECH_ALIASES: Record<string, string> = {
@@ -211,6 +212,9 @@ export default function ProjectCase({ project: p, prev, next }: { project: Proje
                   <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ background: "#5A9A30", animation: "pf-pulse 2s ease-in-out infinite" }} />Live
                 </span>
               )}
+              {p.tags.filter((tag) => tag.type === "badge").map((tag) => (
+                <ProjectBadge key={tag.label} label={tag.label} className="px-2 py-1 text-[clamp(0.5625rem,0.2856rem_+_0.3462vw,0.675rem)]" />
+              ))}
               <span className="font-heading text-[clamp(0.625rem,0.3173rem_+_0.3846vw,0.75rem)] uppercase tracking-[0.14em]" style={{ color: "var(--proj-bark-3)" }}>{p.category}</span>
             </div>
             <h1 className="text-[clamp(1.5rem,3.2vw,2.2rem)] font-bold leading-[1.08]" style={{ color: "var(--proj-ink)", letterSpacing: "-0.02em" }}>{p.name}</h1>

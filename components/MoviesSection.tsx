@@ -68,10 +68,10 @@ export default function MovieSection() {
   const [movies] = useState<Movie[]>([
     { title: "When Life Gives You Tangerines", localPoster: cdn("/when Life gives you tangerines.jpeg"), link: "https://www.netflix.com/title/81681535" },
     { title: "DARK", localPoster: cdn("/dark.jpeg"), link: "https://www.netflix.com/title/80236911" },
-    { title: "Wednesday", localPoster: cdn("/wednesday.jpeg "), link: "https://www.netflix.com/title/81231974" },
+    { title: "Wednesday", localPoster: cdn("/wednesday.jpeg"), link: "https://www.netflix.com/title/81231974" },
     { title: "YOU", localPoster: cdn("/You.jpeg"), link: "https://www.netflix.com/title/80211991"},
     { title: "BERSERK", localPoster: cdn("/Berserk.jpeg"), link: "https://www.netflix.com/title/80146743" },
-    { title: "500 Days of Summer", localPoster: cdn("/Movie_ 500 Days of Summer.jpeg "), link: "https://www.hotstar.com/in/movies/500-days-of-summer/1770000925" },
+    { title: "500 Days of Summer", localPoster: cdn("/Movie_ 500 Days of Summer.jpeg"), link: "https://www.hotstar.com/in/movies/500-days-of-summer/1770000925" },
   ]);
 
   const [movieData, setMovieData] = useState<Record<string, MovieData>>({});
@@ -279,46 +279,45 @@ export default function MovieSection() {
   useEffect(() => {
     if (!isMounted || !sectionRef.current || !triggerRef.current) return;
 
-    // Only enable on desktop
-    const mediaQuery = window.matchMedia('(min-width: 1024px)');
-    if (!mediaQuery.matches) return;
-
     const section = sectionRef.current;
     const totalMovies = movies.length;
 
-    const scrollTrigger = ScrollTrigger.create({
-      trigger: section,
-      start: "top top",
-      end: `+=${(totalMovies - 1) * SCROLL_DISTANCE_PER_MOVIE}vh`,
-      pin: section,
-      pinSpacing: true,
-      scrub: SCROLL_SCRUB_SPEED,
-      snap: {
-        snapTo: 1 / (totalMovies - 1),
-        duration: { min: SCROLL_SNAP_MIN_DURATION, max: SCROLL_SNAP_MAX_DURATION },
-        delay: SCROLL_SNAP_DELAY,
-        ease: "power1.inOut"
-      },
-      onUpdate: (self) => {
-        const newIndex = Math.round(self.progress * (totalMovies - 1));
-        setSelectedIndex(newIndex);
-      },
-      markers: false
+    // Only enable on desktop. gsap.matchMedia also removes the pin and its
+    // spacer when the viewport shrinks below 1024px; otherwise the spacer
+    // stays behind as a blank gap under the shorter mobile layout.
+    const mm = gsap.matchMedia();
+
+    mm.add('(min-width: 1024px)', () => {
+      ScrollTrigger.create({
+        trigger: section,
+        start: "top top",
+        end: `+=${(totalMovies - 1) * SCROLL_DISTANCE_PER_MOVIE}vh`,
+        pin: section,
+        pinSpacing: true,
+        scrub: SCROLL_SCRUB_SPEED,
+        snap: {
+          snapTo: 1 / (totalMovies - 1),
+          duration: { min: SCROLL_SNAP_MIN_DURATION, max: SCROLL_SNAP_MAX_DURATION },
+          delay: SCROLL_SNAP_DELAY,
+          ease: "power1.inOut"
+        },
+        onUpdate: (self) => {
+          const newIndex = Math.round(self.progress * (totalMovies - 1));
+          setSelectedIndex(newIndex);
+        },
+        markers: false
+      });
     });
 
-    return () => {
-      scrollTrigger.kill();
-    };
+    return () => mm.revert();
   }, [isMounted, movies.length]);
 
   // ⭐ NEW: Horizontal scroll handler using IntersectionObserver for better performance
   useEffect(() => {
     if (!isMounted || !scrollContainerRef.current) return;
 
-    // Only enable on mobile
-    const mediaQuery = window.matchMedia('(max-width: 1023px)');
-    if (!mediaQuery.matches) return;
-
+    // No breakpoint check needed: the cards are hidden on desktop, so they never
+    // intersect there, and swiping still works after resizing down to mobile.
     const container = scrollContainerRef.current;
     const cards = container.querySelectorAll('[data-movie-index]');
 

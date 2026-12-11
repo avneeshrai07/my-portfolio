@@ -35,7 +35,9 @@ export default function MusicSection() {
       artist: "Post Malone",
       albumCover: cdn("/sunflower.jpeg"),
       duration: "2:38",
-      audioUrl: cdn("/Sunflower.mp3"),
+      // Songs are served by the site itself, not the CDN: iPhones need a server
+      // that can send audio in pieces (range requests).
+      audioUrl: "/music/sunflower.mp3",
       spotifyUrl: "https://open.spotify.com/track/3KkXRkHbMCARz0aVfEt68P?si=fdf6ac5c9e064419",
     },
     {
@@ -44,7 +46,7 @@ export default function MusicSection() {
       artist: "Fujii Kaze",
       albumCover: cdn("/shinunoga_E-wa.jpeg"),
       duration: "3:17",
-      audioUrl: cdn("/Shinunoga E-wa.mp3"),
+      audioUrl: "/music/shinunoga-e-wa.mp3",
       spotifyUrl: "https://open.spotify.com/track/0o9zmvc5f3EFApU52PPIyW?si=fe27137ee5cc45d3",
     },
     {
@@ -53,7 +55,7 @@ export default function MusicSection() {
       artist: "Citizen",
       albumCover: cdn("/you_haunt_me.jpeg"),
       duration: "3:42",
-      audioUrl: cdn("/You_haunt_me.mp3"),
+      audioUrl: "/music/you-haunt-me.mp3",
       spotifyUrl: "https://open.spotify.com/track/1zjPk4TbcTtyJD1WdQauZn?si=9e4326bf836741cb",
     },
   ];
