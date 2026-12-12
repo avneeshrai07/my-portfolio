@@ -14,6 +14,10 @@ const withPWA = withPWAInit({
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Makes CDN_URL readable in the browser too (a plain env variable is server-only).
+  env: {
+    CDN_URL: process.env.CDN_URL ?? '',
+  },
   typescript: {
     ignoreBuildErrors: false,
   },

@@ -99,8 +99,13 @@ function Thread({ layer }: { layer: "back" | "front" }) {
 }
 
 function Photo({ project }: { project: Project }) {
+  const badges = project.tags.filter((tag) => tag.type === "badge");
   return (
-    <Link href={project.href || `/projects/${project.id}`} className="cl-photo">
+    <Link
+      href={project.href || `/projects/${project.id}`}
+      // Only a photo with a hanging tag needs the deeper top edge on phones and tablets.
+      className={badges.length ? "cl-photo cl-photo-tagged" : "cl-photo"}
+    >
       <span aria-hidden className="cl-clip" />
       <span
         className="relative block aspect-[4/3] w-full overflow-hidden"
@@ -114,8 +119,8 @@ function Photo({ project }: { project: Project }) {
           className="object-cover"
         />
       </span>
-      {/* A shared minimum height keeps small photos even, with any spare room at the bottom. */}
-      <span className="mt-2.5 flex min-h-[68px] flex-col gap-1 lg:min-h-0 lg:gap-0">
+      {/* The caption is only as tall as its words, so no photo carries empty space under its name. */}
+      <span className="mt-2 flex flex-col gap-1 md:mt-2.5 lg:gap-0">
         <span
           className="line-clamp-4 text-center font-mono text-[10px] font-semibold leading-[1.35] tracking-tight lg:line-clamp-2 lg:min-h-[2.7em] lg:text-[length:var(--name-size)]"
           style={
@@ -127,25 +132,24 @@ function Photo({ project }: { project: Project }) {
         >
           {project.name}
         </span>
+        {/* Phones show the name alone: three photos across leave no room for a second line of words. */}
         <span
-          className="line-clamp-3 text-center text-[9px] leading-[1.25] lg:block lg:truncate lg:text-[clamp(0.6875rem,0.349rem_+_0.4231vw,0.825rem)]"
+          className="line-clamp-3 text-center text-[9px] leading-[1.25] max-md:hidden lg:block lg:truncate lg:text-[clamp(0.6875rem,0.349rem_+_0.4231vw,0.825rem)]"
           style={{ color: "var(--proj-bark-3, #9A6A48)" }}
         >
           {project.category}
         </span>
       </span>
-      {project.tags
-        .filter((tag) => tag.type === "badge")
-        .map((tag) => (
-          <Fragment key={tag.label}>
-            <Thread layer="back" />
-            <ProjectBadge
-              label={tag.label}
-              className="cl-tag py-[3px] pl-1.5 text-[7px] tracking-tight lg:py-1 lg:pl-2 lg:text-[9px] lg:tracking-normal"
-            />
-            <Thread layer="front" />
-          </Fragment>
-        ))}
+      {badges.map((tag) => (
+        <Fragment key={tag.label}>
+          <Thread layer="back" />
+          <ProjectBadge
+            label={tag.label}
+            className="cl-tag py-[3px] pl-1.5 text-[7px] tracking-tight lg:py-1 lg:pl-2 lg:text-[9px] lg:tracking-normal"
+          />
+          <Thread layer="front" />
+        </Fragment>
+      ))}
     </Link>
   );
 }
@@ -203,7 +207,9 @@ export default function ProjectClothesline() {
   );
 
   return (
-    <div className="flex flex-col">
+    // On phones the lines run edge to edge (cancelling the section's side padding), which
+    // gives each photo more width and lets the next one peek in from the screen edge.
+    <div className="-mx-[clamp(1.25rem,4vw,4.5rem)] flex flex-col md:mx-0">
       {lines.map((items, i) => (
         <Line key={items[0].id} items={items} offset={i * PER_LINE} />
       ))}

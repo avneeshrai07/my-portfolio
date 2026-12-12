@@ -176,7 +176,7 @@ export const projects: Project[] = [
     {
     id: "news-scraper-lead-engine",
     num: "03",
-    name: "News Scraper & Lead Intelligence Engine",
+    name: "Lead Intelligence",
     category: "AI / Data Engineering",
     href: "/projects/news-scraper-lead-engine",
     image: cdn("/news_scraper.png"),

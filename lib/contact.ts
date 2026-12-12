@@ -12,7 +12,7 @@ import {
    Edit links, copy, and availability here — the page reads from this file.
 ──────────────────────────────────────────────────────────────────────────── */
 
-const CDN = process.env.NEXT_PUBLIC_CDN_URL ?? "";
+const CDN = process.env.CDN_URL ?? "";
 
 export const CONTACT = {
   /* Header */

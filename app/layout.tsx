@@ -5,7 +5,7 @@ import InstallPrompt from "@/components/pwa/InstallPrompt";
 import Header from "@/components/layout/Header";
 
 const SITE_URL = "https://avneeshrai.com";
-const CDN_URL = process.env.NEXT_PUBLIC_CDN_URL ?? "";
+const CDN_URL = process.env.CDN_URL ?? "";
 const OG_IMAGE = `${CDN_URL}/avneesh.jpg`;
 const DESCRIPTION =
   "Avneesh Rai is a Backend Engineer and AI/ML Developer specialising in scalable Python APIs, LLM pipelines, and data-intensive systems.";

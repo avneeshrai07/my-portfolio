@@ -10,10 +10,18 @@ function MicrosoftLogo() {
   );
 }
 
-/** The Open Source Initiative's keyhole. */
+/**
+ * The Open Source Initiative's keyhole. The shape, outline included, spans x 5.5–311.5 and
+ * y 1.5–298, so the square view box leaves a few units spare on every side. A box that
+ * hugs the outline clips its outermost pixels, and `overflow-visible` covers any rounding.
+ */
 function OpenSourceLogo() {
   return (
-    <svg aria-hidden viewBox="6 2 306 300" className="size-[1.35em] shrink-0">
+    <svg
+      aria-hidden
+      viewBox="-0.5 -9.3 318 318"
+      className="size-[1.4em] shrink-0 overflow-visible"
+    >
       <path
         fill="#4CA435"
         stroke="#24521D"

@@ -479,9 +479,11 @@ html {
   border-color: var(--proj-terra, #C4694A);
   box-shadow: 0 22px 34px -16px rgba(196,105,74,0.55);
 }
-/* Thinner frame on phones and tablets, where the photos are small. */
+/* Thinner frame on phones and tablets, where the photos are small. Only a photo with a
+   hanging tag keeps the deeper top edge; the others stop just below the clip. */
 @media (max-width: 1023px) {
-  .cl-photo { padding: 36px 5px 8px; }
+  .cl-photo { padding: 20px 5px 8px; }
+  .cl-photo-tagged { padding-top: 36px; }
 }
 /* A project's tag, shaped like a swing tag: pointed at one end, with a punched hole. */
 .project-tag {

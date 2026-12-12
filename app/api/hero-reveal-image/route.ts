@@ -10,7 +10,10 @@ const SOURCE_URL = `${CDN_URL}/my_batman.png`;
 
 export async function GET() {
   if (!CDN_URL) {
-    return NextResponse.json({ error: "NEXT_PUBLIC_CDN_URL not configured" }, { status: 502 });
+    return NextResponse.json(
+      { error: "CDN_URL not configured" },
+      { status: 502 },
+    );
   }
 
   const upstream = await fetch(SOURCE_URL, {
