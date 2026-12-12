@@ -2,14 +2,21 @@
   "journey": [
 
     {
-      "year": "Present",
+      "year": "Oct-2026 – Present",
       "period": "Current",
+      "tag": "Full Time",
+      "title": "APL Apollo",
+      "subtitle": "Software Developer"
+    },
+    {
+      "year": "Sep-2025 – Sep-2026",
+      "period": "Second Role",
       "tag": "Full Time",
       "title": "OrbitAim",
       "subtitle": "Backend Team Lead"
     },
     {
-      "year": "Mar-2025",
+      "year": "Mar-2025 – Sep-2025",
       "period": "First Role",
       "tag": "Intern",
       "title": "Epack Prefab",
@@ -28,6 +35,6 @@
       "tag": "School",
       "title": "Central Hindu School",
       "subtitle": "Science"
-    } 
+    }
   ]
 }

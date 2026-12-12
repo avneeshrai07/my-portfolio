@@ -15,7 +15,6 @@ interface JourneyItem {
 }
 
 const ITEMS: JourneyItem[] = data.journey;
-
 interface RowProps {
   item: JourneyItem;
   index: number;

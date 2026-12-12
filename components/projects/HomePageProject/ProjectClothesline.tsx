@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment } from "react";
+import { Fragment, useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import ProjectBadge from "@/components/projects/ProjectBadge";
@@ -20,6 +20,25 @@ const BULBS_PER_PHOTO = 4;
 const TILTS = [-3, 2.5, -2, 3.5, 2, -3.5, 3, -2.5];
 
 type Project = (typeof PROJECTS)[number];
+
+// The order the photos hang in, five to a line. Any project not listed follows at the end.
+const ORDER = [
+  "cold-email-python-orbit",
+  "greenpeb",
+  "orbitaim-smtp-server",
+  "news-scraper-lead-engine",
+  "orbit-python-data",
+  "orbitaim-workflows",
+  "llm-verse",
+  "deep-research-agentic",
+  "memory-verse",
+  "storage-verse",
+];
+const rank = (p: Project) => {
+  const i = ORDER.indexOf(p.id);
+  return i === -1 ? ORDER.length : i;
+};
+const ORDERED = [...PROJECTS].sort((a, b) => rank(a) - rank(b));
 
 /** Height of the string at position t (0 = left end, 1 = right end). */
 const stringY = (t: number) => STRING_TOP + 4 * STRING_SAG * t * (1 - t);
@@ -156,10 +175,28 @@ function Photo({ project }: { project: Project }) {
 
 function Line({ items, offset }: { items: Project[]; offset: number }) {
   const columns = Math.max(items.length, PER_PHONE_SCREEN);
+  const stripRef = useRef<HTMLDivElement>(null);
+
+  // On a phone, start on the middle photos rather than the first ones.
+  useLayoutEffect(() => {
+    const strip = stripRef.current;
+    if (!strip) return;
+    const center = () => {
+      strip.scrollLeft = (strip.scrollWidth - strip.clientWidth) / 2;
+    };
+    center();
+    // Centre again once fonts and images have settled the layout.
+    const frame = requestAnimationFrame(center);
+    window.addEventListener("load", center);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("load", center);
+    };
+  }, []);
 
   return (
     // Only this strip scrolls sideways: overscroll-x-contain stops a swipe from moving the page.
-    <div className="hide-scrollbar snap-x snap-mandatory scroll-px-2 overflow-x-auto overflow-y-hidden overscroll-x-contain px-2 pb-8 pt-6">
+    <div ref={stripRef} className="hide-scrollbar snap-x snap-mandatory scroll-px-2 overflow-x-auto overflow-y-hidden overscroll-x-contain px-2 pb-8 pt-6">
       {/* On a phone the line is wider than the screen, so that three photos fill it. */}
       <div
         className="relative w-[var(--phone-width)] md:w-full"
@@ -202,8 +239,8 @@ function Line({ items, offset }: { items: Project[]; offset: number }) {
 /** All projects as photos clipped to strings of lights, up to five to a line. */
 export default function ProjectClothesline() {
   const lines = Array.from(
-    { length: Math.ceil(PROJECTS.length / PER_LINE) },
-    (_, i) => PROJECTS.slice(i * PER_LINE, (i + 1) * PER_LINE),
+    { length: Math.ceil(ORDERED.length / PER_LINE) },
+    (_, i) => ORDERED.slice(i * PER_LINE, (i + 1) * PER_LINE),
   );
 
   return (
