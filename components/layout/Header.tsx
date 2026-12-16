@@ -62,7 +62,7 @@ export default function Header() {
             </a>
           ))}
           <a
-            href={cdn("/Avneesh_Resume_dev.pdf")}
+            href={cdn("/Avneesh_Resume.pdf")}
             download
             className="px-4 py-2 rounded-full font-normal tracking-wide transition-all duration-200 hover:opacity-80"
             style={{
@@ -119,7 +119,7 @@ export default function Header() {
             </a>
           ))}
           <a
-            href={cdn("/Avneesh_Resume_dev.pdf")}
+            href={cdn("/Avneesh_Resume.pdf")}
             download
             className="inline-flex items-center justify-center px-5 py-2.5 rounded-full font-normal tracking-wide w-fit"
             style={{
